@@ -1,0 +1,2 @@
+﻿@use '../../../styles' as *; .split{display:grid;grid-template-columns:.7fr 1.3fr;gap:5rem}.about-copy{max-width:700px}.about-copy p{margin-bottom:1.2rem}.education{display:flex;gap:1rem;margin-top:2rem;padding:1.3rem;border:1px solid rgba(148,163,184,.18);border-radius:12px;background:rgba(17,24,39,.5)}.education h3{font-size:1rem}.education small{color:$primary-accent}.mark{font:700 .7rem $font-mono;color:$primary-accent;padding-top:.2rem}@media(max-width:700px){.split{grid-template-columns:1fr;gap:1rem}}
+

@@ -1,0 +1,111 @@
+﻿@use '../../../styles' as *;
+
+.nav {
+  position: fixed;
+  z-index: 20;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, calc(100% - 2rem));
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 16px;
+  background: rgba(11, 13, 16, 0.75);
+  backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: navReveal 0.7s ease both;
+}
+
+.brand {
+  font: 700 1.25rem $font-mono;
+  color: $text-primary;
+  cursor: pointer;
+}
+
+.brand span {
+  color: $primary-accent;
+}
+
+.links {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.links a {
+  font: 600 0.68rem $font-mono;
+  letter-spacing: 0.08em;
+  color: $text-secondary;
+  padding: 0.65rem 0.7rem;
+  border-radius: 8px;
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.links a:hover,
+.links a.active {
+  color: $primary-accent;
+  background: rgba(24, 214, 192, 0.08);
+  transform: translateY(-1px);
+}
+
+.menu {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 0.5rem;
+}
+
+.menu i {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: $text-primary;
+  margin: 5px;
+}
+
+@keyframes navReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .menu {
+    display: block;
+  }
+
+  .links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    padding: 0.7rem;
+    background: rgba(17, 24, 39, 0.96);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 12px;
+    flex-direction: column;
+  }
+
+  .links.open {
+    display: flex;
+  }
+
+  .links a {
+    padding: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .links a {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,124 @@
+﻿@use '../../../styles' as *;
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  text-align: left;
+  padding: 1.7rem;
+  background: linear-gradient(145deg, rgba(17, 24, 39, 0.9), rgba(11, 13, 16, 0.8));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  border-color: $primary-accent;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 22px rgba(24, 214, 192, 0.09);
+}
+
+.index,
+.project-card strong {
+  color: $primary-accent;
+  font: 600 0.7rem $font-mono;
+}
+
+.project-card h3 {
+  margin: 2rem 0 0.7rem;
+}
+
+.project-card p {
+  min-height: 80px;
+}
+
+.tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.tags span {
+  font: 0.7rem $font-mono;
+  color: $secondary-accent;
+}
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.75);
+  display: grid;
+  place-items: center;
+  animation: modalFade 0.25s ease;
+}
+
+.modal {
+  position: relative;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow: auto;
+  padding: 2.5rem;
+  background: $secondary-bg;
+  border: 1px solid rgba(24, 214, 192, 0.4);
+  border-radius: 16px;
+  animation: modalIn 0.28s ease;
+}
+
+.modal h2 {
+  margin: 0.8rem 0;
+}
+
+.modal h3 {
+  font-size: 1rem;
+  color: $primary-accent;
+  margin-top: 1.4rem;
+}
+
+.modal li {
+  color: $text-secondary;
+  margin: 0.3rem 0;
+}
+
+.close {
+  position: absolute;
+  right: 1rem;
+  top: 0.7rem;
+  color: $text-primary;
+  background: none;
+  border: 0;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .modal-backdrop,
+  .modal {
+    transition: none;
+    animation: none;
+  }
+}

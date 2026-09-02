@@ -1,0 +1,169 @@
+﻿@use '../../../styles' as *;
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 7rem 3rem 3rem;
+  position: relative;
+  animation: heroReveal 1s ease both;
+}
+
+.eyebrow {
+  font: 600 0.75rem $font-mono;
+  letter-spacing: 0.2em;
+  color: $primary-accent;
+  margin-bottom: 1.4rem;
+}
+
+.hero-copy {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 0.8s ease forwards 0.1s;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  line-height: 1;
+}
+
+.hero h1 span,
+.hero h2 span {
+  color: $primary-accent;
+}
+
+.role {
+  margin-top: 1rem;
+  font: 1rem $font-mono;
+  color: $secondary-accent;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 0.8s ease forwards 0.28s;
+}
+
+.hero h2 {
+  font-size: clamp(1.6rem, 3.5vw, 3.2rem);
+  line-height: 1.1;
+  margin: 2.2rem 0 1.3rem;
+}
+
+.support {
+  font-size: 1rem;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.8s ease forwards 0.42s;
+}
+
+.support b {
+  color: $primary-accent;
+  margin: 0 0.4rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 2rem;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp 0.75s ease forwards 0.58s;
+}
+
+.actions .btn {
+  font-size: 0.68rem;
+  padding: 0.7rem 1rem;
+}
+
+.visual {
+  height: 560px;
+  min-width: 0;
+  opacity: 0;
+  transform: scale(0.97);
+  animation: visualReveal 1.1s ease forwards 0.2s;
+}
+
+.visual canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 3rem;
+  color: $text-secondary;
+  font: 600 0.65rem $font-mono;
+  letter-spacing: 0.12em;
+}
+
+.scroll span {
+  color: $primary-accent;
+  font-size: 1.2rem;
+  margin-left: 0.5rem;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes visualReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 7rem 1.3rem 4rem;
+  }
+
+  .visual {
+    height: 330px;
+    order: -1;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  .scroll {
+    left: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .hero-copy,
+  .role,
+  .support,
+  .actions,
+  .visual {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

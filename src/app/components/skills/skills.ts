@@ -1,0 +1,2 @@
+﻿import { CommonModule } from '@angular/common'; import { Component } from '@angular/core'; import { SKILLS, Skill } from '../../data/skills'; @Component({selector:'app-skills',standalone:true,imports:[CommonModule],templateUrl:'./skills.html',styleUrl:'./skills.scss'}) export class SkillsComponent{skills=SKILLS;selected:Skill|null=null;categories=['Database','Programming','Web','Tools','Core CS']; pick(s:Skill){this.selected=s}}
+
