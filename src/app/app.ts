@@ -6,13 +6,12 @@ import { SkillsComponent } from './components/skills/skills';
 import { ExperienceComponent } from './components/experience/experience';
 import { ProjectsComponent } from './components/projects/projects';
 import { CertificatesComponent } from './components/certificates/certificates';
-import { CareerRoadmapComponent } from './components/career-roadmap/career-roadmap';
 import { ContactComponent } from './components/contact/contact';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NavbarComponent, HeroComponent, AboutComponent, SkillsComponent, ExperienceComponent, ProjectsComponent, CertificatesComponent, CareerRoadmapComponent, ContactComponent],
+  imports: [NavbarComponent, HeroComponent, AboutComponent, SkillsComponent, ExperienceComponent, ProjectsComponent, CertificatesComponent, ContactComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
