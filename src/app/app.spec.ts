@@ -30,6 +30,7 @@ describe('App', () => {
     expect(compiled.querySelector('#about')?.textContent).toContain('B.E. Computer Science and Engineering');
     expect(compiled.querySelector('#skills')).toBeTruthy();
     expect(compiled.querySelector('#experience')?.textContent).toContain('Synovers');
+    expect(compiled.querySelector('#projects')?.textContent).toContain('EduVault');
     expect(compiled.querySelector('#projects')?.textContent).toContain('College Academic Portal');
     expect(compiled.querySelector('#certificates')?.textContent).toContain('MySQL: Querying Data');
     expect(compiled.querySelector('#events')?.textContent).toContain('SQL Engineering');
@@ -56,18 +57,33 @@ describe('App', () => {
     expect(el.querySelector('.detail-card')?.textContent).toContain('Advanced relational database systems');
   });
 
-  it('should open and close project modal', () => {
+  it('should open and close project modals for EduVault and College Academic Portal', () => {
     const fixture = TestBed.createComponent(ProjectsComponent);
     fixture.detectChanges();
-    const card = fixture.nativeElement.querySelector('.project-card') as HTMLButtonElement;
-    card.click();
+    const cards = Array.from(fixture.nativeElement.querySelectorAll('.project-card')) as HTMLButtonElement[];
+    expect(cards.length).toBe(2);
+
+    // First card: EduVault flagship modal
+    cards[0].click();
     fixture.detectChanges();
+    const eduModal = fixture.nativeElement.querySelector('.modal') as HTMLElement;
+    expect(eduModal).toBeTruthy();
+    expect(eduModal.textContent).toContain('EduVault');
+    expect(eduModal.textContent).toContain('Admin Module (37 Modules)');
+    expect(eduModal.textContent).toContain('QR Academic Passport');
 
-    expect(fixture.nativeElement.querySelector('.modal')).toBeTruthy();
-    expect(fixture.nativeElement.querySelector('.modal')?.textContent).toContain('Role-Based Access Control');
+    (eduModal.querySelector('.close') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.modal')).toBeFalsy();
 
-    const closeBtn = fixture.nativeElement.querySelector('.close') as HTMLButtonElement;
-    closeBtn.click();
+    // Second card: College Academic Portal modal
+    cards[1].click();
+    fixture.detectChanges();
+    const portalModal = fixture.nativeElement.querySelector('.modal') as HTMLElement;
+    expect(portalModal).toBeTruthy();
+    expect(portalModal.textContent).toContain('Role-Based Access Control');
+
+    (portalModal.querySelector('.close') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.modal')).toBeFalsy();
   });

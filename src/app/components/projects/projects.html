@@ -14,9 +14,10 @@
         type="button">
         <div class="card-top">
           <span class="index">0{{ i + 1 }}</span>
-          <span class="featured-badge" *ngIf="p.featured">FEATURED</span>
+          <span class="featured-badge" *ngIf="p.featured">{{ p.badge || 'FEATURED' }}</span>
         </div>
         <h3>{{ p.name }}</h3>
+        <p class="project-tagline" *ngIf="p.tagline">{{ p.tagline }}</p>
         <p class="project-desc">{{ p.description }}</p>
         <div class="tags">
           <span *ngFor="let t of p.technologies" class="tag-chip">{{ t }}</span>
@@ -34,33 +35,48 @@
     <article class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
       <button class="close" (click)="close()" aria-label="Close" type="button">×</button>
       <div class="modal-header">
-        <p class="eyebrow">PROJECT DETAILS</p>
+        <p class="eyebrow">{{ selected.badge || 'PROJECT DETAILS' }}</p>
         <h2>{{ selected.name }}</h2>
+        <p class="modal-tagline" *ngIf="selected.tagline">{{ selected.tagline }}</p>
+      </div>
+      <div class="tags modal-tags" *ngIf="selected.technologies.length">
+        <span *ngFor="let t of selected.technologies" class="tag-chip">{{ t }}</span>
       </div>
       <p class="modal-desc">{{ selected.description }}</p>
 
-      <div class="modal-sections">
-        <div class="modal-block">
-          <h3>Architecture</h3>
-          <ul>
-            <li *ngFor="let x of selected.architecture">{{ x }}</li>
-          </ul>
-        </div>
-
-        <div class="modal-block">
-          <h3>Key features</h3>
-          <ul>
-            <li *ngFor="let x of selected.keyFeatures">{{ x }}</li>
-          </ul>
-        </div>
-
-        <div class="modal-block">
-          <h3>What I learned</h3>
-          <ul>
-            <li *ngFor="let x of selected.whatILearned">{{ x }}</li>
-          </ul>
+      <!-- Structured Flagship Highlights (when provided) -->
+      <div class="modal-sections" *ngIf="selected.highlights?.length; else standardSections">
+        <div class="modal-block" *ngFor="let h of selected.highlights">
+          <h3>{{ h.title }}</h3>
+          <p class="highlight-detail">{{ h.detail }}</p>
         </div>
       </div>
+
+      <!-- Standard Project Breakdown -->
+      <ng-template #standardSections>
+        <div class="modal-sections">
+          <div class="modal-block">
+            <h3>Architecture</h3>
+            <ul>
+              <li *ngFor="let x of selected.architecture">{{ x }}</li>
+            </ul>
+          </div>
+
+          <div class="modal-block">
+            <h3>Key features</h3>
+            <ul>
+              <li *ngFor="let x of selected.keyFeatures">{{ x }}</li>
+            </ul>
+          </div>
+
+          <div class="modal-block">
+            <h3>What I learned</h3>
+            <ul>
+              <li *ngFor="let x of selected.whatILearned">{{ x }}</li>
+            </ul>
+          </div>
+        </div>
+      </ng-template>
     </article>
   </div>
 </section>
