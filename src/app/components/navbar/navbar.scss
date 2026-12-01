@@ -1,73 +1,110 @@
-﻿@use '../../../styles' as *;
+@use '../../../styles/tokens' as *;
 
 .nav {
   position: fixed;
-  z-index: 20;
+  z-index: 50;
   top: 1rem;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1200px, calc(100% - 2rem));
-  padding: 0.75rem 1rem;
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 16px;
-  background: rgba(11, 13, 16, 0.75);
-  backdrop-filter: blur(18px);
+  width: min(1160px, calc(100% - 2rem));
+  padding: 0.6rem 1.15rem;
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  animation: navReveal 0.7s ease both;
+  box-shadow: 0 4px 20px -4px rgba(17, 24, 39, 0.07), 0 1px 3px rgba(17, 24, 39, 0.04);
+  animation: navReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: $transition-smooth;
 }
 
 .brand {
-  font: 700 1.25rem $font-mono;
+  font: 700 1.2rem $font-display;
   color: $text-primary;
   cursor: pointer;
-}
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  transition: $transition-fast;
 
-.brand span {
-  color: $primary-accent;
+  &:hover {
+    color: $primary-accent;
+  }
+
+  span {
+    color: $primary-accent;
+  }
 }
 
 .links {
   display: flex;
+  align-items: center;
   gap: 0.2rem;
 }
 
 .links a {
-  font: 600 0.68rem $font-mono;
-  letter-spacing: 0.08em;
+  font: 600 0.72rem $font-mono;
+  letter-spacing: 0.06em;
   color: $text-secondary;
-  padding: 0.65rem 0.7rem;
-  border-radius: 8px;
-  transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
-}
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: $transition-fast;
+  white-space: nowrap;
 
-.links a:hover,
-.links a.active {
-  color: $primary-accent;
-  background: rgba(24, 214, 192, 0.08);
-  transform: translateY(-1px);
+  &:hover {
+    color: $text-primary;
+    background: $secondary-bg;
+  }
+
+  &.active {
+    color: $primary-accent;
+    background: $accent-soft;
+    border-color: $accent-border;
+    font-weight: 700;
+  }
 }
 
 .menu {
   display: none;
-  background: none;
-  border: 0;
+  background: $secondary-bg;
+  border: 1px solid $border-subtle;
+  border-radius: 10px;
   padding: 0.5rem;
-}
+  cursor: pointer;
+  transition: $transition-fast;
 
-.menu i {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: $text-primary;
-  margin: 5px;
+  &:hover {
+    background: $accent-soft;
+    border-color: $accent-border;
+  }
+
+  i {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: $text-primary;
+    margin: 4px 0;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  &[aria-expanded='true'] {
+    i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    i:nth-child(2) { opacity: 0; }
+    i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  }
 }
 
 @keyframes navReveal {
   from {
     opacity: 0;
-    transform: translateX(-50%) translateY(-10px);
+    transform: translateX(-50%) translateY(-16px);
   }
   to {
     opacity: 1;
@@ -75,7 +112,13 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
+  .nav {
+    border-radius: 16px;
+    width: calc(100% - 1.5rem);
+    padding: 0.65rem 1rem;
+  }
+
   .menu {
     display: block;
   }
@@ -83,28 +126,45 @@
   .links {
     display: none;
     position: absolute;
-    top: calc(100% + 0.5rem);
+    top: calc(100% + 0.6rem);
     left: 0;
     right: 0;
-    padding: 0.7rem;
-    background: rgba(17, 24, 39, 0.96);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 12px;
+    padding: 0.85rem;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(18px);
+    border: 1px solid $border-subtle;
+    border-radius: 16px;
+    box-shadow: 0 16px 36px -8px rgba(17, 24, 39, 0.14);
     flex-direction: column;
-  }
+    gap: 0.3rem;
 
-  .links.open {
-    display: flex;
-  }
+    &.open {
+      display: flex;
+      animation: menuIn 0.22s ease;
+    }
 
-  .links a {
-    padding: 0.8rem;
+    a {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      text-align: left;
+    }
+  }
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav,
-  .links a {
+  .nav, .links a, .menu i {
     animation: none;
     transition: none;
   }

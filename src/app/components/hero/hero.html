@@ -1,1 +1,46 @@
-<section id="home" class="hero"><div class="hero-copy"><p class="eyebrow">PORTFOLIO / 2026</p><h1>GOWSIKKUMAR</h1><p class="role">Computer Science &amp; Engineering Student</p><h2>BUILDING SOFTWARE.<br><span>UNDERSTANDING DATA.</span></h2><p class="support">Database Engineering <b>•</b> Full-Stack Development <b>•</b> Application Development</p><div class="actions"><button class="btn btn-primary" (click)="scroll('projects')">EXPLORE MY WORK</button><a class="btn btn-primary" href="assets/resume/Gowsikkumar_Resume_18_8_26.docx.pdf" download="Gowsikkumar_P_Resume.pdf">DOWNLOAD RESUME</a><button class="btn btn-secondary" (click)="scroll('certificates')">VIEW CERTIFICATES</button><button class="btn btn-ghost" (click)="scroll('contact')">CONTACT ME</button></div></div><div #canvas class="visual" aria-label="Animated database visualization"><img class="hero-profile" src="assets/images/profile.png" alt="Gowsikkumar profile photo" fetchpriority="high"></div><a class="scroll" href="javascript:void(0)" (click)="scroll('about')">SCROLL TO EXPLORE <span>↓</span></a></section>
+<section id="home" class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">PORTFOLIO / 2026</p>
+    <h1>GOWSIKKUMAR</h1>
+    <p class="role">&lt;Computer Science &amp; Engineering Student /&gt;</p>
+    <h2>BUILDING SOFTWARE.<br><span class="accent-gradient-text">UNDERSTANDING DATA.</span></h2>
+    <p class="support">Database Engineering <b>•</b> Full-Stack Development <b>•</b> Application Development</p>
+    <div class="actions">
+      <button class="btn btn-primary" (click)="scroll('projects')" type="button">
+        <span>EXPLORE MY WORK</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <a class="btn btn-secondary" href="assets/resume/Gowsikkumar_Resume_18_8_26.docx.pdf" download="Gowsikkumar_P_Resume.pdf">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        <span>DOWNLOAD RESUME</span>
+      </a>
+      <button class="btn btn-ghost" (click)="scroll('certificates')" type="button">
+        <span>VIEW CERTIFICATES</span>
+      </button>
+      <button class="btn btn-ghost" (click)="scroll('contact')" type="button">
+        <span>CONTACT ME</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-stage">
+    <div #canvas class="visual" aria-label="Animated database visualization">
+      <div class="visual-glow"></div>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <img class="hero-profile" src="assets/images/profile.png" alt="Gowsikkumar profile photo" fetchpriority="high">
+      </div>
+      <div class="profile-meta">
+        <span class="profile-status"><i class="status-dot"></i> Available for Roles</span>
+        <strong>Gowsik Kumar</strong>
+        <small>B.E. CSE • 2024–2028</small>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll" href="javascript:void(0)" (click)="scroll('about')">
+    SCROLL TO EXPLORE <span>↓</span>
+  </a>
+</section>

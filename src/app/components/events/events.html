@@ -1,0 +1,91 @@
+<section id="events" class="section events-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">06 / INITIATIVES</p>
+      <h2>TECHNICAL EVENTS</h2>
+      <p class="caption">Workshops, hands-on masterclasses, and peer learning sessions conducted.</p>
+    </div>
+
+    <!-- Events Cards Grid -->
+    <div class="events-grid">
+      <button
+        *ngFor="let ev of events; let i = index"
+        class="event-card glass-card"
+        (click)="open(ev)"
+        type="button">
+        <div class="card-top">
+          <span class="event-badge">{{ ev.badge }}</span>
+          <span class="event-index">0{{ i + 1 }}</span>
+        </div>
+
+        <h3 class="event-title">{{ ev.title }}</h3>
+        <p class="event-role">{{ ev.role }}</p>
+        <p class="event-desc">{{ ev.shortDescription }}</p>
+
+        <div class="topics-preview">
+          <span class="preview-label">TOPICS COVERED</span>
+          <div class="topic-chips">
+            <span *ngFor="let topic of ev.topicsCovered | slice:0:3" class="topic-tag">{{ topic }}</span>
+            <span *ngIf="ev.topicsCovered.length > 3" class="topic-more">+{{ ev.topicsCovered.length - 3 }} more</span>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <strong class="view-details">EVENT DETAILS</strong>
+          <span class="arrow-icon">↗</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Event Modal -->
+  <div class="modal-backdrop" *ngIf="selected" (click)="close()">
+    <article class="modal event-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <button class="close" (click)="close()" aria-label="Close" type="button">×</button>
+
+      <div class="modal-header">
+        <div class="modal-tag-row">
+          <span class="event-badge">{{ selected.badge }}</span>
+          <span class="modal-category">{{ selected.category }}</span>
+        </div>
+        <h2>{{ selected.title }}</h2>
+        <p class="modal-role">{{ selected.role }}</p>
+      </div>
+
+      <p class="modal-full-desc">{{ selected.fullDescription }}</p>
+
+      <div class="modal-meta-grid" *ngIf="selected.date || selected.venue">
+        <div class="meta-item" *ngIf="selected.date">
+          <span class="meta-label">DATE</span>
+          <span class="meta-val">{{ selected.date }}</span>
+        </div>
+        <div class="meta-item" *ngIf="selected.venue">
+          <span class="meta-label">VENUE</span>
+          <span class="meta-val">{{ selected.venue }}</span>
+        </div>
+      </div>
+
+      <div class="modal-columns">
+        <div class="modal-col">
+          <h3>
+            <span class="col-icon">✦</span>
+            Curriculum &amp; Topics
+          </h3>
+          <ul class="modal-checklist">
+            <li *ngFor="let t of selected.topicsCovered">{{ t }}</li>
+          </ul>
+        </div>
+
+        <div class="modal-col">
+          <h3>
+            <span class="col-icon">✦</span>
+            Key Highlights &amp; Delivery
+          </h3>
+          <ul class="modal-checklist">
+            <li *ngFor="let h of selected.keyHighlights">{{ h }}</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

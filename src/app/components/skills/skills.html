@@ -1,1 +1,69 @@
-﻿<section id="skills" class="section"><div class="container"><p class="eyebrow">02 / CAPABILITIES</p><h2>MY SKILLS</h2><p class="caption">From application code to the data layer.</p><div class="skill-layout"><div class="constellation"><div class="center">DATABASE<br>ENGINEERING</div><button *ngFor="let s of skills;let i=index" class="node" [style.--i]="i" [class.selected]="selected===s" (mouseenter)="pick(s)" (focus)="pick(s)" (click)="pick(s)">{{s.name}}</button></div><aside class="skill-detail" aria-live="polite"><p class="label">{{selected?.category || 'SELECT A NODE'}}</p><h3>{{selected?.name || 'Explore the constellation'}}</h3><p>{{selected?.description || 'Hover or focus a skill to see how it contributes to my engineering toolkit.'}}</p></aside></div></div></section>
+<section id="skills" class="section skills-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">02 / CAPABILITIES</p>
+      <h2>MY SKILLS</h2>
+      <p class="caption">From application code to the data layer.</p>
+    </div>
+
+    <!-- Category Filter Bar -->
+    <div class="category-tabs" role="tablist">
+      <button
+        *ngFor="let cat of categories"
+        class="pill-tab"
+        [class.active]="activeCategory === cat"
+        (click)="filterBy(cat)"
+        type="button">
+        {{ cat }}
+      </button>
+    </div>
+
+    <div class="skill-layout">
+      <!-- Interactive Constellation Orbit Map -->
+      <div class="constellation-wrapper glass-card">
+        <div class="constellation">
+          <div class="center-glow"></div>
+          <div class="center">
+            <span class="center-title">DATABASE<br>ENGINEERING</span>
+            <span class="center-sub">CORE DISCIPLINE</span>
+          </div>
+
+          <button
+            *ngFor="let s of filteredSkills; let i = index"
+            class="node"
+            [style.--i]="i"
+            [style.--total]="filteredSkills.length"
+            [class.selected]="selected?.name === s.name"
+            (mouseenter)="pick(s)"
+            (focus)="pick(s)"
+            (click)="pick(s)"
+            type="button"
+            [attr.aria-label]="s.name + ' - ' + s.category">
+            <span class="node-dot"></span>
+            <span class="node-name">{{ s.name }}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Skill Details Card -->
+      <aside class="skill-detail" aria-live="polite">
+        <div class="detail-card glass-card">
+          <div class="detail-top">
+            <span class="detail-badge">{{ selected?.category || 'CAPABILITY' }}</span>
+            <span class="detail-pulse"></span>
+          </div>
+
+          <h3>{{ selected?.name || 'Select a Skill Node' }}</h3>
+          <p class="detail-desc">{{ selected?.description || 'Hover or click any skill to inspect its role in my development and database workflows.' }}</p>
+
+          <div class="detail-relations" *ngIf="selected?.relatedSkills?.length">
+            <span class="relation-label">CONNECTED TECHNOLOGIES</span>
+            <div class="tag-row">
+              <span *ngFor="let r of selected?.relatedSkills" class="tag-chip">{{ r }}</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

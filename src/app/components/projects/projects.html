@@ -1,1 +1,66 @@
-﻿<section id="projects" class="section"><div class="container"><p class="eyebrow">04 / SELECTED WORK</p><h2>PROJECTS</h2><p class="caption">Building solutions to understand how systems work.</p><div class="project-grid"><button *ngFor="let p of projects" class="project-card" (click)="selected=p"><span class="index">01</span><h3>{{p.name}}</h3><p>{{p.description}}</p><div class="tags"><span *ngFor="let t of p.technologies">{{t}}</span></div><strong>VIEW DETAILS ↗</strong></button></div></div><div class="modal-backdrop" *ngIf="selected" (click)="close()"><article class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()"><button class="close" (click)="close()" aria-label="Close">×</button><p class="eyebrow">PROJECT DETAILS</p><h2>{{selected.name}}</h2><p>{{selected.description}}</p><h3>Architecture</h3><ul><li *ngFor="let x of selected.architecture">{{x}}</li></ul><h3>Key features</h3><ul><li *ngFor="let x of selected.keyFeatures">{{x}}</li></ul><h3>What I learned</h3><ul><li *ngFor="let x of selected.whatILearned">{{x}}</li></ul></article></div></section>
+<section id="projects" class="section projects-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">04 / SELECTED WORK</p>
+      <h2>PROJECTS</h2>
+      <p class="caption">Building solutions to understand how systems work.</p>
+    </div>
+
+    <div class="project-grid">
+      <button
+        *ngFor="let p of projects; let i = index"
+        class="project-card glass-card"
+        (click)="selected = p"
+        type="button">
+        <div class="card-top">
+          <span class="index">0{{ i + 1 }}</span>
+          <span class="featured-badge" *ngIf="p.featured">FEATURED</span>
+        </div>
+        <h3>{{ p.name }}</h3>
+        <p class="project-desc">{{ p.description }}</p>
+        <div class="tags">
+          <span *ngFor="let t of p.technologies" class="tag-chip">{{ t }}</span>
+        </div>
+        <div class="card-footer">
+          <strong>VIEW DETAILS</strong>
+          <span class="arrow-icon">↗</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Project Modal -->
+  <div class="modal-backdrop" *ngIf="selected" (click)="close()">
+    <article class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <button class="close" (click)="close()" aria-label="Close" type="button">×</button>
+      <div class="modal-header">
+        <p class="eyebrow">PROJECT DETAILS</p>
+        <h2>{{ selected.name }}</h2>
+      </div>
+      <p class="modal-desc">{{ selected.description }}</p>
+
+      <div class="modal-sections">
+        <div class="modal-block">
+          <h3>Architecture</h3>
+          <ul>
+            <li *ngFor="let x of selected.architecture">{{ x }}</li>
+          </ul>
+        </div>
+
+        <div class="modal-block">
+          <h3>Key features</h3>
+          <ul>
+            <li *ngFor="let x of selected.keyFeatures">{{ x }}</li>
+          </ul>
+        </div>
+
+        <div class="modal-block">
+          <h3>What I learned</h3>
+          <ul>
+            <li *ngFor="let x of selected.whatILearned">{{ x }}</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

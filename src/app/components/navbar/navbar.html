@@ -1,1 +1,24 @@
-﻿<nav class="nav" aria-label="Primary navigation"><a class="brand" (click)="navigate('home')" href="javascript:void(0)">GP<span>.</span></a><button class="menu" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="open" (click)="open=!open"><i></i><i></i><i></i></button><div class="links" [class.open]="open"><a *ngFor="let item of items" href="javascript:void(0)" [class.active]="active===item[0]" (click)="navigate(item[0])">{{item[1]}}</a></div></nav>
+<nav class="nav" aria-label="Primary navigation">
+  <a class="brand" (click)="navigate('home')" href="javascript:void(0)">
+    GP<span>.</span>
+  </a>
+
+  <button
+    class="menu"
+    type="button"
+    aria-label="Toggle navigation"
+    [attr.aria-expanded]="open"
+    (click)="open = !open">
+    <i></i><i></i><i></i>
+  </button>
+
+  <div class="links" [class.open]="open">
+    <a
+      *ngFor="let item of items"
+      href="javascript:void(0)"
+      [class.active]="active === item[0]"
+      (click)="navigate(item[0])">
+      {{ item[1] }}
+    </a>
+  </div>
+</nav>

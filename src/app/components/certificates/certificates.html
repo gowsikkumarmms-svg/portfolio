@@ -1,2 +1,74 @@
-﻿<section id="certificates" class="section"><div class="container"><p class="eyebrow">05 / CREDENTIALS</p><h2>CERTIFICATE VAULT</h2><p class="caption">Learning backed by continuous skill development.</p><div class="filters"><button *ngFor="let c of categories" [class.active]="filter===c" (click)="filter=c">{{c}}</button></div><div class="cert-grid"><button class="cert-card" *ngFor="let c of filtered" (click)="open(c)"><span class="seal">✦</span><small>{{c.category}}</small><h3>{{c.title}}</h3><p>{{c.issuer}}</p><strong>{{c.date}}</strong></button></div></div><div class="modal-backdrop" *ngIf="selected" (click)="close()"><article class="modal cert-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()"><button class="close" (click)="close()" aria-label="Close">×</button><div class="preview"><iframe [src]="previewUrl(selected)" title="Certificate preview"></iframe></div><div class="cert-info"><p class="eyebrow">VERIFIED CREDENTIAL</p><h2>{{selected.title}}</h2><p>{{selected.issuer}}</p><dl><dt>Issued</dt><dd>{{selected.date}}</dd><dt *ngIf="selected.duration">Duration</dt><dd *ngIf="selected.duration">{{selected.duration}}</dd></dl><a class="btn btn-secondary" [href]="selected.certificatePath" target="_blank" rel="noopener">VIEW CERTIFICATE ↗</a></div></article></div></section>
+<section id="certificates" class="section certificates-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">05 / CREDENTIALS</p>
+      <h2>CERTIFICATE VAULT</h2>
+      <p class="caption">Learning backed by continuous skill development.</p>
+    </div>
 
+    <!-- Filter Pills -->
+    <div class="filters" role="tablist">
+      <button
+        *ngFor="let c of categories"
+        class="pill-tab"
+        [class.active]="filter === c"
+        (click)="filter = c"
+        type="button">
+        {{ c }}
+      </button>
+    </div>
+
+    <!-- Certificate Cards Grid -->
+    <div class="cert-grid">
+      <button
+        class="cert-card glass-card"
+        *ngFor="let c of filtered"
+        (click)="open(c)"
+        type="button">
+        <div class="card-meta">
+          <small class="category-tag">{{ c.category }}</small>
+          <span class="seal" aria-hidden="true">✦</span>
+        </div>
+        <h3>{{ c.title }}</h3>
+        <p class="issuer">{{ c.issuer }}</p>
+        <div class="card-footer">
+          <strong class="issue-date">{{ c.date }}</strong>
+          <span class="view-prompt">INSPECT ↗</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Certificate Modal -->
+  <div class="modal-backdrop" *ngIf="selected" (click)="close()">
+    <article class="modal cert-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <button class="close" (click)="close()" aria-label="Close" type="button">×</button>
+
+      <div class="preview">
+        <iframe [src]="previewUrl(selected)" title="Certificate preview"></iframe>
+      </div>
+
+      <div class="cert-info">
+        <p class="eyebrow">VERIFIED CREDENTIAL</p>
+        <h2>{{ selected.title }}</h2>
+        <p class="issuer-highlight">{{ selected.issuer }}</p>
+
+        <dl class="credential-meta">
+          <dt>Category</dt>
+          <dd>{{ selected.category }}</dd>
+          <dt>Issued</dt>
+          <dd>{{ selected.date }}</dd>
+          <dt *ngIf="selected.duration">Duration</dt>
+          <dd *ngIf="selected.duration">{{ selected.duration }}</dd>
+        </dl>
+
+        <div class="modal-cta">
+          <a class="btn btn-primary" [href]="selected.certificatePath" target="_blank" rel="noopener">
+            <span>VIEW CERTIFICATE</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

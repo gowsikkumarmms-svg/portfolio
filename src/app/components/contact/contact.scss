@@ -1,1 +1,167 @@
-﻿@use '../../../styles' as *; .contact{padding-bottom:2rem}.intro{max-width:550px;margin-bottom:2rem}.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.contact-grid a{padding:1.4rem;border:1px solid rgba(148,163,184,.18);border-radius:12px;color:$text-secondary;display:flex;flex-direction:column;gap:.6rem}.contact-grid a:hover{border-color:$primary-accent;transform:translateY(-3px)}.contact-grid small{font:600 .68rem $font-mono;color:$primary-accent}.contact-grid strong{color:$text-primary;font-size:.9rem}footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid rgba(148,163,184,.15);color:$text-secondary;font:.7rem $font-mono}footer span{color:$primary-accent;margin:0 .5rem}@media(max-width:700px){.contact-grid{grid-template-columns:1fr}}
+@use '../../../styles/tokens' as *;
+
+.contact {
+  padding-bottom: 3rem;
+}
+
+.intro {
+  max-width: 600px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 2.25rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.contact-card {
+  padding: 1.5rem 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  color: inherit;
+
+  &:hover {
+    transform: translateY(-4px);
+
+    .card-icon {
+      background: $primary-accent;
+      border-color: $primary-accent;
+      color: #FFFFFF;
+      transform: scale(1.05);
+    }
+
+    .card-arrow {
+      transform: translate(3px, -3px);
+      color: $primary-accent;
+    }
+
+    strong {
+      color: $primary-accent;
+    }
+  }
+}
+
+.card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: $accent-soft;
+  border: 1px solid $accent-border;
+  display: grid;
+  place-items: center;
+  color: $primary-accent;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+
+  small {
+    font: 700 0.64rem $font-mono;
+    letter-spacing: 0.1em;
+    color: $primary-accent;
+  }
+
+  strong {
+    color: $text-primary;
+    font-size: 0.94rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease;
+  }
+}
+
+.card-arrow {
+  margin-left: auto;
+  color: $text-muted;
+  font-size: 1.1rem;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+footer {
+  margin-top: 5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid $border-subtle;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: $text-secondary;
+  font: 500 0.8rem $font-mono;
+
+  p {
+    font: 500 0.8rem $font-mono;
+    color: $text-secondary;
+  }
+
+  span {
+    color: $primary-accent;
+    margin: 0 0.25rem;
+  }
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: #065F46;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  animation: pulseGreen 2.2s infinite ease-in-out;
+}
+
+@keyframes pulseGreen {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+}
+
+@media (max-width: 960px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-card,
+  .card-icon,
+  .pulse-dot {
+    transition: none;
+    animation: none;
+    transform: none !important;
+  }
+}
