@@ -8,14 +8,17 @@ export class ThreeService {
   scene!: THREE.Scene;
   camera!: THREE.PerspectiveCamera;
   renderer!: THREE.WebGLRenderer;
-  databaseCore!: THREE.Group;
+  techStructure!: THREE.Group;
+  innerPrism!: THREE.Mesh;
   animationFrameId: number | null = null;
   targetMouseX = 0;
   targetMouseY = 0;
   mouseX = 0;
   mouseY = 0;
   private resizeObserver?: ResizeObserver;
-  private rings: THREE.Mesh[] = [];
+  private resizeFallback?: () => void;
+  private orbitalRings: THREE.Mesh[] = [];
+  private reducedMotion = false;
 
   createScene(container: HTMLElement): boolean {
     try {
@@ -23,16 +26,17 @@ export class ThreeService {
         return false;
       }
 
-      // Scene setup - transparent to blend with rich dark background
+      this.reducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       this.scene = new THREE.Scene();
 
-      // Camera setup
-      const width = Math.max(container.clientWidth || 400, 300);
-      const height = Math.max(container.clientHeight || 500, 300);
-      this.camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 1000);
-      this.camera.position.set(0, 0, 7.5);
+      const width = Math.max(container.clientWidth || 360, 260);
+      const height = Math.max(container.clientHeight || 360, 240);
+      this.camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 100);
+      this.camera.position.set(0, 0, 6.4);
 
-      // Renderer setup
       this.renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: true,
@@ -41,42 +45,42 @@ export class ThreeService {
       this.renderer.setSize(width, height);
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-      this.renderer.setClearColor(0x000000, 0); // Transparent canvas
+      this.renderer.setClearColor(0x000000, 0);
 
       container.appendChild(this.renderer.domElement);
 
-      // Lighting - Clean studio lighting for light editorial theme
-      const ambientLight = new THREE.AmbientLight(0xffffff, 2.2);
+      // Soft studio lighting tailored for the light theme
+      const ambientLight = new THREE.AmbientLight(0xffffff, 2.0);
       this.scene.add(ambientLight);
 
-      const indigoLight = new THREE.PointLight(0x4f46e5, 3.0, 30);
-      indigoLight.position.set(6, 6, 8);
-      this.scene.add(indigoLight);
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+      keyLight.position.set(5, 7, 8);
+      this.scene.add(keyLight);
 
-      const cobaltLight = new THREE.PointLight(0x3b82f6, 2.2, 30);
-      cobaltLight.position.set(-6, -5, 6);
-      this.scene.add(cobaltLight);
+      const indigoRimLight = new THREE.PointLight(0x4f46e5, 2.4, 24);
+      indigoRimLight.position.set(-4, -3, 5);
+      this.scene.add(indigoRimLight);
 
-      const topLight = new THREE.DirectionalLight(0xffffff, 1.4);
-      topLight.position.set(0, 10, 5);
-      this.scene.add(topLight);
+      const softBlueLight = new THREE.PointLight(0x6366f1, 1.6, 20);
+      softBlueLight.position.set(4, 3, -3);
+      this.scene.add(softBlueLight);
 
-      // Create high-tech database core visualization
-      this.createDatabaseCore();
+      this.createNetworkPrism();
 
-      // Animation loop
-      this.animate();
+      if (this.reducedMotion) {
+        this.renderer.render(this.scene, this.camera);
+      } else {
+        this.animate();
+        window.addEventListener('mousemove', this.onMouseMove, { passive: true });
+      }
 
-      // Use ResizeObserver for accurate sizing
       if (typeof ResizeObserver !== 'undefined') {
         this.resizeObserver = new ResizeObserver(() => this.onWindowResize(container));
         this.resizeObserver.observe(container);
       } else {
-        window.addEventListener('resize', () => this.onWindowResize(container));
+        this.resizeFallback = () => this.onWindowResize(container);
+        window.addEventListener('resize', this.resizeFallback);
       }
-
-      // Smooth mouse movement for parallax
-      window.addEventListener('mousemove', this.onMouseMove);
 
       return true;
     } catch (error) {
@@ -85,181 +89,127 @@ export class ThreeService {
     }
   }
 
-  private createDatabaseCore(): void {
-    this.databaseCore = new THREE.Group();
+  private createNetworkPrism(): void {
+    this.techStructure = new THREE.Group();
 
-    // 1. Stacked Database Platters (Cybernetic Cylindrical Storage)
-    const diskCount = 4;
-    const diskRadius = 1.15;
-    const diskHeight = 0.28;
-    const diskSpacing = 0.48;
-
-    for (let i = 0; i < diskCount; i++) {
-      const yPos = (i - (diskCount - 1) / 2) * diskSpacing;
-
-      // Outer platter ring - clean ceramic/slate finish
-      const cylinderGeometry = new THREE.CylinderGeometry(diskRadius, diskRadius, diskHeight, 36);
-      const cylinderMaterial = new THREE.MeshStandardMaterial({
-        color: i % 2 === 0 ? 0xf8fafc : 0xe2e8f0,
-        metalness: 0.35,
-        roughness: 0.25,
-        emissive: 0xeef2ff,
-        emissiveIntensity: 0.2
-      });
-      const platter = new THREE.Mesh(cylinderGeometry, cylinderMaterial);
-      platter.position.y = yPos;
-      this.databaseCore.add(platter);
-
-      // Crisp indigo edge line around each platter
-      const edgeGeometry = new THREE.TorusGeometry(diskRadius + 0.02, 0.02, 16, 48);
-      const edgeMaterial = new THREE.MeshBasicMaterial({
-        color: i % 2 === 0 ? 0x4f46e5 : 0x6366f1,
-        transparent: true,
-        opacity: 0.8
-      });
-      const edgeRing = new THREE.Mesh(edgeGeometry, edgeMaterial);
-      edgeRing.rotation.x = Math.PI / 2;
-      edgeRing.position.y = yPos;
-      this.databaseCore.add(edgeRing);
-    }
-
-    // 2. Central Energy Core Pillar
-    const coreGeometry = new THREE.CylinderGeometry(0.35, 0.35, 2.3, 24);
-    const coreMaterial = new THREE.MeshStandardMaterial({
-      color: 0x4f46e5,
-      emissive: 0x4338ca,
-      emissiveIntensity: 0.35,
-      roughness: 0.2,
-      metalness: 0.5,
+    // 1. Subtle frosted-glass geometric core prism
+    const prismGeom = new THREE.IcosahedronGeometry(1.12, 0);
+    const prismMat = new THREE.MeshPhysicalMaterial({
+      color: 0xeef2ff,
+      emissive: 0x4f46e5,
+      emissiveIntensity: 0.08,
+      roughness: 0.18,
+      metalness: 0.05,
+      transmission: 0.35,
       transparent: true,
-      opacity: 0.9
+      opacity: 0.78,
+      flatShading: true
     });
-    const corePillar = new THREE.Mesh(coreGeometry, coreMaterial);
-    this.databaseCore.add(corePillar);
+    this.innerPrism = new THREE.Mesh(prismGeom, prismMat);
+    this.techStructure.add(this.innerPrism);
 
-    // 3. Orbital Architectural Rings
-    const ringData = [
-      { radius: 2.1, tube: 0.016, color: 0x4f46e5, rotX: 0.4, rotY: 0.6, speed: 0.006 },
-      { radius: 2.5, tube: 0.014, color: 0x6366f1, rotX: -0.5, rotY: -0.4, speed: -0.005 },
-      { radius: 2.9, tube: 0.012, color: 0x94a3b8, rotX: 1.1, rotY: 0.2, speed: 0.004 }
-    ];
-
-    this.rings = [];
-    ringData.forEach((r) => {
-      const ringGeom = new THREE.TorusGeometry(r.radius, r.tube, 16, 64);
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: r.color,
-        transparent: true,
-        opacity: 0.5
-      });
-      const ring = new THREE.Mesh(ringGeom, ringMat);
-      ring.rotation.x = r.rotX;
-      ring.rotation.y = r.rotY;
-      ring.userData['speed'] = r.speed;
-      this.databaseCore.add(ring);
-      this.rings.push(ring);
-    });
-
-    // 4. Orbiting Data Node Polyhedra
-    const nodeCount = 8;
-    const nodeGeometry = new THREE.OctahedronGeometry(0.18, 0);
-
-    for (let i = 0; i < nodeCount; i++) {
-      const angle = (i / nodeCount) * Math.PI * 2;
-      const isSecondary = i % 2 === 1;
-      const nodeMaterial = new THREE.MeshStandardMaterial({
-        color: isSecondary ? 0x2563eb : 0x4f46e5,
-        emissive: isSecondary ? 0x1d4ed8 : 0x4338ca,
-        emissiveIntensity: 0.25,
-        metalness: 0.45,
-        roughness: 0.25
-      });
-
-      const node = new THREE.Mesh(nodeGeometry, nodeMaterial);
-      const distance = 2.4 + (i % 3) * 0.4;
-      const x = Math.cos(angle) * distance;
-      const y = Math.sin(angle * 2) * 0.9;
-      const z = Math.sin(angle) * distance;
-
-      node.position.set(x, y, z);
-      node.userData['angle'] = angle;
-      node.userData['distance'] = distance;
-      node.userData['speed'] = 0.008 + (i % 3) * 0.002;
-      node.userData['yMultiplier'] = 0.8 + (i % 2) * 0.4;
-      this.databaseCore.add(node);
-    }
-
-    // 5. Subtle Constellation Particles
-    const particleCount = 65;
-    const particleGeometry = new THREE.BufferGeometry();
-    const particlePositions = new Float32Array(particleCount * 3);
-    const particleColors = new Float32Array(particleCount * 3);
-
-    const indigoColor = new THREE.Color(0x4f46e5);
-    const slateColor = new THREE.Color(0x94a3b8);
-
-    for (let i = 0; i < particleCount; i++) {
-      const idx = i * 3;
-      particlePositions[idx] = (Math.random() - 0.5) * 8.5;
-      particlePositions[idx + 1] = (Math.random() - 0.5) * 7.0;
-      particlePositions[idx + 2] = (Math.random() - 0.5) * 6.0;
-
-      const chosen = Math.random() > 0.45 ? indigoColor : slateColor;
-      particleColors[idx] = chosen.r;
-      particleColors[idx + 1] = chosen.g;
-      particleColors[idx + 2] = chosen.b;
-    }
-
-    particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-    particleGeometry.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
-
-    const particleMaterial = new THREE.PointsMaterial({
-      size: 0.06,
-      sizeAttenuation: true,
-      vertexColors: true,
+    // Crisp Indigo edge wireframe over the frosted prism
+    const prismEdges = new THREE.EdgesGeometry(prismGeom);
+    const prismEdgeMat = new THREE.LineBasicMaterial({
+      color: 0x4f46e5,
       transparent: true,
       opacity: 0.55
     });
-    const particles = new THREE.Points(particleGeometry, particleMaterial);
-    this.databaseCore.add(particles);
+    const prismWire = new THREE.LineSegments(prismEdges, prismEdgeMat);
+    this.innerPrism.add(prismWire);
 
-    this.scene.add(this.databaseCore);
+    // 2. Outer connected network-node sphere (icosahedron subdivision 1)
+    const netGeom = new THREE.IcosahedronGeometry(1.88, 1);
+    const netEdges = new THREE.EdgesGeometry(netGeom);
+    const netLineMat = new THREE.LineBasicMaterial({
+      color: 0x6366f1,
+      transparent: true,
+      opacity: 0.28
+    });
+    const networkMesh = new THREE.LineSegments(netEdges, netLineMat);
+    this.techStructure.add(networkMesh);
+
+    // Deduplicated vertex nodes on the network sphere
+    const posAttr = netGeom.getAttribute('position');
+    const seen = new Set<string>();
+    const nodeGeom = new THREE.SphereGeometry(0.052, 12, 12);
+    const primaryNodeMat = new THREE.MeshStandardMaterial({
+      color: 0x4f46e5,
+      emissive: 0x4338ca,
+      emissiveIntensity: 0.25,
+      roughness: 0.25,
+      metalness: 0.35
+    });
+    const accentNodeMat = new THREE.MeshStandardMaterial({
+      color: 0x818cf8,
+      emissive: 0x6366f1,
+      emissiveIntensity: 0.2,
+      roughness: 0.3,
+      metalness: 0.25
+    });
+
+    let nodeIndex = 0;
+    for (let i = 0; i < posAttr.count; i++) {
+      const x = posAttr.getX(i);
+      const y = posAttr.getY(i);
+      const z = posAttr.getZ(i);
+      const key = `${x.toFixed(2)}_${y.toFixed(2)}_${z.toFixed(2)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const node = new THREE.Mesh(nodeGeom, nodeIndex % 3 === 0 ? primaryNodeMat : accentNodeMat);
+      node.position.set(x, y, z);
+      this.techStructure.add(node);
+      nodeIndex++;
+    }
+
+    // 3. Minimal architectural orbital hairlines
+    const ringSpecs = [
+      { radius: 2.28, tube: 0.008, color: 0x4f46e5, opacity: 0.28, rotX: 1.05, rotY: 0.35, speed: 0.0025 },
+      { radius: 2.52, tube: 0.006, color: 0x94a3b8, opacity: 0.32, rotX: -0.75, rotY: 0.55, speed: -0.002 }
+    ];
+
+    this.orbitalRings = [];
+    ringSpecs.forEach((spec) => {
+      const ringGeom = new THREE.TorusGeometry(spec.radius, spec.tube, 12, 80);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: spec.color,
+        transparent: true,
+        opacity: spec.opacity
+      });
+      const ring = new THREE.Mesh(ringGeom, ringMat);
+      ring.rotation.x = spec.rotX;
+      ring.rotation.y = spec.rotY;
+      ring.userData['speed'] = spec.speed;
+      this.techStructure.add(ring);
+      this.orbitalRings.push(ring);
+    });
+
+    this.techStructure.rotation.set(0.25, 0.4, 0);
+    this.scene.add(this.techStructure);
   }
 
   private animate = (): void => {
     this.animationFrameId = requestAnimationFrame(this.animate);
 
-    if (!this.databaseCore || !this.renderer || !this.scene || !this.camera) return;
+    if (!this.techStructure || !this.renderer || !this.scene || !this.camera) return;
 
-    // Smooth mouse damping (inertia)
-    this.mouseX += (this.targetMouseX - this.mouseX) * 0.05;
-    this.mouseY += (this.targetMouseY - this.mouseY) * 0.05;
+    this.mouseX += (this.targetMouseX - this.mouseX) * 0.045;
+    this.mouseY += (this.targetMouseY - this.mouseY) * 0.045;
 
-    // Gentle continuous base rotation
-    this.databaseCore.rotation.y += 0.0035;
+    this.techStructure.rotation.y += 0.0025;
 
-    // Animate orbital holographic rings
-    this.rings.forEach((ring) => {
-      ring.rotation.z += ring.userData['speed'] || 0.003;
+    if (this.innerPrism) {
+      this.innerPrism.rotation.y -= 0.0035;
+      this.innerPrism.rotation.x += 0.0015;
+    }
+
+    this.orbitalRings.forEach((ring) => {
+      ring.rotation.z += ring.userData['speed'] || 0.002;
     });
 
-    // Animate orbiting data nodes
-    this.databaseCore.children.forEach((child) => {
-      if (child instanceof THREE.Mesh && child.userData['angle'] !== undefined) {
-        child.userData['angle'] += child.userData['speed'];
-        const a = child.userData['angle'];
-        const d = child.userData['distance'];
-        child.position.x = Math.cos(a) * d;
-        child.position.z = Math.sin(a) * d;
-        child.position.y = Math.sin(a * 2) * child.userData['yMultiplier'];
-        child.rotation.x += 0.015;
-        child.rotation.y += 0.02;
-      }
-    });
-
-    // Parallax response from mouse
-    this.databaseCore.rotation.x = this.mouseY * 0.35 + 0.15;
-    this.databaseCore.rotation.z = -this.mouseX * 0.15;
+    this.techStructure.rotation.x = 0.25 + this.mouseY * 0.22;
+    this.techStructure.rotation.z = -this.mouseX * 0.14;
 
     this.renderer.render(this.scene, this.camera);
   };
@@ -272,12 +222,16 @@ export class ThreeService {
   private onWindowResize(container: HTMLElement): void {
     if (!this.camera || !this.renderer) return;
 
-    const width = Math.max(container.clientWidth, 280);
-    const height = Math.max(container.clientHeight, 300);
+    const width = Math.max(container.clientWidth, 240);
+    const height = Math.max(container.clientHeight, 220);
 
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
+
+    if (this.reducedMotion) {
+      this.renderer.render(this.scene, this.camera);
+    }
   }
 
   dispose(): void {
@@ -287,6 +241,10 @@ export class ThreeService {
     }
 
     window.removeEventListener('mousemove', this.onMouseMove);
+    if (this.resizeFallback) {
+      window.removeEventListener('resize', this.resizeFallback);
+      this.resizeFallback = undefined;
+    }
 
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
