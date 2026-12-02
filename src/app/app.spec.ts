@@ -27,6 +27,10 @@ describe('App', () => {
 
     expect(compiled.querySelector('h1')?.textContent).toContain('GOWSIKKUMAR');
     expect(compiled.querySelector('#home')).toBeTruthy();
+    const resumeLink = compiled.querySelector('#home a[download]') as HTMLAnchorElement | null;
+    expect(resumeLink?.getAttribute('href')).toBe('assets/resume/Resume.pdf');
+    const profileImg = compiled.querySelector('#home img.hero-profile') as HTMLImageElement | null;
+    expect(profileImg?.getAttribute('src')).toBe('assets/images/profile.png');
     expect(compiled.querySelector('#about')?.textContent).toContain('B.E. Computer Science and Engineering');
     expect(compiled.querySelector('#skills')).toBeTruthy();
     expect(compiled.querySelector('#experience')?.textContent).toContain('Synovers');

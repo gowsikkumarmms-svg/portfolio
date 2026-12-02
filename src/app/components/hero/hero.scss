@@ -150,6 +150,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 15%;
   display: block;
 }
 
@@ -216,8 +217,15 @@
 }
 
 @keyframes bounceDown {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(3px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(3px);
+  }
 }
 
 @keyframes heroCopyIn {
@@ -234,8 +242,13 @@
     gap: 2rem;
   }
 
-  .hero-stage { order: -1; }
-  .visual { height: 320px; }
+  .hero-stage {
+    order: -1;
+  }
+
+  .visual {
+    height: 320px;
+  }
 
   .scroll {
     position: static;
@@ -245,12 +258,20 @@
 }
 
 @media (max-width: 480px) {
-  .hero { padding: 6rem 1rem 3rem; }
-  .visual { height: 260px; }
+  .hero {
+    padding: 6rem 1rem 3rem;
+  }
+
+  .visual {
+    height: 260px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-copy, .hero-stage, .scroll span {
+
+  .hero-copy,
+  .hero-stage,
+  .scroll span {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
