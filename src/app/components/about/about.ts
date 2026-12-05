@@ -1,4 +1,4 @@
-﻿import { Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { EDUCATION } from '../../data/education';
 import { RevealDirective } from '../../directives/reveal.directive';
 

@@ -16,9 +16,7 @@
 }
 
 .hero-copy {
-  opacity: 0;
-  transform: translateY(18px);
-  animation: heroCopyIn 0.7s $ease-editorial forwards 0.1s;
+  animation: heroCopyIn 0.6s $ease-editorial both;
   z-index: 2;
 }
 
@@ -51,14 +49,14 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  background: $surface-bg;
-  border: 1px solid $border-subtle;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 252, 246, 0.6) 100%);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 28px;
   padding: 1.2rem;
   box-shadow: var(--card-shadow);
-  opacity: 0;
-  transform: translateY(16px);
-  animation: heroCopyIn 0.8s $ease-editorial forwards 0.18s;
+  animation: heroCopyIn 0.7s $ease-editorial 0.08s both;
 }
 
 .visual {
@@ -66,8 +64,8 @@
   z-index: 1;
   height: 360px;
   border-radius: 20px;
-  background: radial-gradient(circle at 50% 45%, #FDF6E7 0%, #FAF7F2 68%, #F3ECE0 100%);
-  border: 1px solid $border-subtle;
+  background: radial-gradient(circle at 50% 45%, rgba(253, 246, 231, 0.9) 0%, rgba(250, 247, 242, 0.65) 70%, rgba(243, 236, 224, 0.5) 100%);
+  border: 1px solid rgba(234, 216, 182, 0.65);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -88,10 +86,11 @@
   position: relative;
   z-index: 2;
   padding: 0.9rem 1.1rem;
-  background: $primary-bg;
-  border: 1px solid $border-subtle;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 16px;
-  box-shadow: 0 4px 14px -4px rgba(91, 70, 50, 0.07);
+  box-shadow: 0 4px 16px -4px rgba(91, 70, 50, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -151,7 +150,10 @@
 }
 
 @keyframes bounceDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
-@keyframes heroCopyIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes heroCopyIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; padding: 6rem 1.25rem 3rem; gap: 1.75rem; }

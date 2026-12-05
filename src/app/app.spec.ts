@@ -39,6 +39,8 @@ describe('App', () => {
     expect(compiled.querySelector('#certificates')?.textContent).toContain('MySQL: Querying Data');
     expect(compiled.querySelector('#events')?.textContent).toContain('SQL Engineering');
     expect(compiled.querySelector('#contact')?.textContent).toContain('gowsikkumarmms@gmail.com');
+    const hiddenCards = compiled.querySelectorAll('.reveal-item[data-visible="false"]');
+    expect(hiddenCards.length).toBe(0);
   });
 
   it('should filter and select skills interactively', () => {
