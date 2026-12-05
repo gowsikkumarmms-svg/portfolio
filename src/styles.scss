@@ -57,11 +57,13 @@ body {
   overflow-x: hidden;
   background-color: $primary-bg;
   background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='none' stroke='%235B4632' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M44 58 L136 40 L226 86 L184 178 L80 202 Z'/%3E%3Cpath d='M136 40 L184 178 M44 58 L184 178 M226 86 L80 202' stroke-dasharray='3 4'/%3E%3Cellipse cx='226' cy='86' rx='18' ry='7' stroke='%23C8792C' stroke-opacity='0.12'/%3E%3Cellipse cx='80' cy='202' rx='16' ry='6' stroke='%23C8792C' stroke-opacity='0.1'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='44' cy='58' r='7' fill='%23F4D9A0' fill-opacity='0.28'/%3E%3Ccircle cx='44' cy='58' r='2.5' fill='%23C8792C' fill-opacity='0.22'/%3E%3Ccircle cx='136' cy='40' r='8' fill='%23F4D9A0' fill-opacity='0.26'/%3E%3Ccircle cx='136' cy='40' r='2.8' fill='%235B4632' fill-opacity='0.16'/%3E%3Ccircle cx='226' cy='86' r='3' fill='%23C8792C' fill-opacity='0.22'/%3E%3Ccircle cx='184' cy='178' r='7' fill='%23F4D9A0' fill-opacity='0.26'/%3E%3Ccircle cx='184' cy='178' r='2.5' fill='%23C8792C' fill-opacity='0.2'/%3E%3Ccircle cx='80' cy='202' r='2.6' fill='%235B4632' fill-opacity='0.16'/%3E%3Ccircle cx='140' cy='140' r='1.2' fill='%235B4632' fill-opacity='0.09'/%3E%3Ccircle cx='28' cy='140' r='1.2' fill='%235B4632' fill-opacity='0.09'/%3E%3Ccircle cx='252' cy='224' r='1.4' fill='%23C8792C' fill-opacity='0.14'/%3E%3Ccircle cx='210' cy='248' r='1.2' fill='%235B4632' fill-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E"),
     radial-gradient(62% 46% at 10% 6%, rgba(244, 217, 160, 0.45), transparent 66%),
     radial-gradient(48% 40% at 90% 14%, rgba(200, 121, 44, 0.09), transparent 62%),
     radial-gradient(56% 44% at 82% 66%, rgba(244, 217, 160, 0.34), transparent 64%),
     radial-gradient(48% 42% at 14% 84%, rgba(200, 121, 44, 0.07), transparent 62%),
     linear-gradient(180deg, #FDFBF7 0%, #FAF7F2 50%, #F7F1E7 100%);
+  background-size: 280px 280px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
   background-attachment: fixed;
   color: $text-primary;
   font-family: $font-primary;
