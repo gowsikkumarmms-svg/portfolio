@@ -1,19 +1,21 @@
 // Design Tokens (Variables & Mixins Only - 0 Byte CSS Output)
-$primary-bg: #FAFAFA;
-$secondary-bg: #F3F4F6;
-$surface-bg: #FFFFFF;
-$border-subtle: #E5E7EB;
-$border-strong: #D1D5DB;
+$primary-bg: #FAF7F2; // Warm Ivory / Off-White
+$secondary-bg: #F3ECE0; // Warm Sand Tint
+$surface-bg: #FFFFFF; // Pure White Cards
+$border-subtle: #EAD8B6; // Soft Champagne Border
+$border-strong: #D9BC8C; // Warm Defined Border
 
-$primary-accent: #4F46E5; // Indigo 600
-$primary-accent-hover: #4338CA; // Indigo 700
-$secondary-accent: #6366F1; // Indigo 500
-$accent-soft: #EEF2FF; // Indigo 50
-$accent-border: #C7D2FE; // Indigo 200
+$primary-accent: #C8792C; // Burnt Amber
+$primary-accent-hover: #A8611E; // Deep Burnt Amber
+$secondary-accent: #9A5B22; // Warm Amber-Mocha
+$champagne-gold: #F4D9A0; // Champagne Gold
+$champagne-tint: #FDF6E7; // Soft Warm Highlight Tint
+$accent-soft: rgba(244, 217, 160, 0.45); // Champagne Gold Soft Highlight
+$accent-border: #E5C88E; // Warm Gold Accent Border
 
-$text-primary: #111827;
-$text-secondary: #4B5563;
-$text-muted: #6B7280;
+$text-primary: #5B4632; // Mocha Brown
+$text-secondary: #7A6654; // Muted Warm Brown
+$text-muted: #8C7866; // Subtle Warm Slate-Brown
 
 $font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 $font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,5 +25,6 @@ $breakpoint-mobile: 480px;
 $breakpoint-tablet: 768px;
 $breakpoint-desktop: 1024px;
 
-$transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-$transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+$ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+$transition-smooth: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+$transition-fast: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);

@@ -156,6 +156,20 @@ footer {
   }
 }
 
+@media (max-width: 768px) {
+  .contact {
+    padding-bottom: 1.5rem;
+  }
+
+  .contact-card {
+    padding: 1.2rem 1.25rem;
+  }
+
+  footer {
+    margin-top: 3rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .contact-card,
   .card-icon,

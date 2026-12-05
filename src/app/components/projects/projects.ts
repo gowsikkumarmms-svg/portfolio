@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener } from '@angular/core';
 import { PROJECTS, Project } from '../../data/projects';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RevealDirective],
   templateUrl: './projects.html',
   styleUrl: './projects.scss'
 })

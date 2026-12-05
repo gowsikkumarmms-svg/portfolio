@@ -7,7 +7,7 @@
     </div>
 
     <div class="timeline">
-      <article *ngFor="let e of experiences" class="experience-card glass-card">
+      <article *ngFor="let e of experiences; let i = index" class="experience-card glass-card" appReveal [revealDelay]="i * 80">
         <span class="dot" aria-hidden="true"></span>
         <div class="card-header">
           <div class="meta">{{ e.startDate }} — {{ e.endDate }} · {{ e.location }}</div>

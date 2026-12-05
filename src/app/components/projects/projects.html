@@ -10,6 +10,8 @@
       <button
         *ngFor="let p of projects; let i = index"
         class="project-card glass-card"
+        appReveal
+        [revealDelay]="i * 80"
         (click)="selected = p"
         type="button">
         <div class="card-top">

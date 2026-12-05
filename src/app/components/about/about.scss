@@ -75,7 +75,7 @@
 
 .bento-edu {
   grid-column: span 5;
-  background: linear-gradient(160deg, $surface-bg 0%, #F8FAFC 100%);
+  background: linear-gradient(160deg, $surface-bg 0%, $champagne-tint 100%);
 
   h3 {
     font-size: 1.3rem;
@@ -215,11 +215,19 @@
 @media (max-width: 768px) {
   .about-heading {
     display: block;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
   }
 
   .about-intro {
     margin-top: 0.5rem;
+  }
+
+  .bento-card {
+    padding: 1.35rem;
+  }
+
+  .bento-bio .lead {
+    font-size: 1.08rem;
   }
 }
 

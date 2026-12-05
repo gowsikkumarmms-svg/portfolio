@@ -10,7 +10,7 @@
 
     <div class="bento-grid">
       <!-- Bento Tile 1: Editorial Bio & Career Statement -->
-      <article class="bento-card bento-bio glass-card">
+      <article class="bento-card bento-bio glass-card" appReveal [revealDelay]="0">
         <span class="bento-kicker">ENGINEERING OVERVIEW</span>
         <p class="lead">I focus on Database Engineering, Full-Stack Development, and Application Development, with a strong interest in building reliable, data-driven software solutions.</p>
         <p>My technical interests span databases, backend systems, APIs, cloud technologies, and modern application development. Through hands-on projects and internships, I continue to strengthen my ability to design, develop, and integrate different layers of a software system.</p>
@@ -20,7 +20,7 @@
       </article>
 
       <!-- Bento Tile 2: Education & Quick Highlights -->
-      <article class="bento-card bento-edu glass-card">
+      <article class="bento-card bento-edu glass-card" appReveal [revealDelay]="70">
         <div class="edu-top">
           <span class="bento-kicker">ACADEMIC FOUNDATION</span>
           <span class="edu-years">{{ education.startYear }} — {{ education.endYear }}</span>
@@ -46,7 +46,7 @@
       </article>
 
       <!-- Bento Tiles 3-6: Core Focus Pillars -->
-      <article class="bento-card focus-card glass-card">
+      <article class="bento-card focus-card glass-card" appReveal [revealDelay]="80">
         <div class="focus-top">
           <span class="card-number">01</span>
           <span class="mark">DATABASE ENGINEERING</span>
@@ -55,7 +55,7 @@
         <p>Designing and working with structured data, SQL databases, queries and backend data systems.</p>
       </article>
 
-      <article class="bento-card focus-card glass-card">
+      <article class="bento-card focus-card glass-card" appReveal [revealDelay]="140">
         <div class="focus-top">
           <span class="card-number">02</span>
           <span class="mark">FULL-STACK DEVELOPMENT</span>
@@ -64,7 +64,7 @@
         <p>Building across frontend, backend, APIs and databases to understand the full product flow.</p>
       </article>
 
-      <article class="bento-card focus-card glass-card">
+      <article class="bento-card focus-card glass-card" appReveal [revealDelay]="200">
         <div class="focus-top">
           <span class="card-number">03</span>
           <span class="mark">APPLICATION DEVELOPMENT</span>
@@ -73,7 +73,7 @@
         <p>Developing applications with a focus on usability, functionality and reliable backend integration.</p>
       </article>
 
-      <article class="bento-card focus-card glass-card">
+      <article class="bento-card focus-card glass-card" appReveal [revealDelay]="260">
         <div class="focus-top">
           <span class="card-number">04</span>
           <span class="mark">CLOUD &amp; BACKEND</span>

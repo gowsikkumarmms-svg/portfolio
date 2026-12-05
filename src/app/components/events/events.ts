@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener } from '@angular/core';
 import { TECHNICAL_EVENTS, TechnicalEvent } from '../../data/events';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 @Component({
   selector: 'app-events',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RevealDirective],
   templateUrl: './events.html',
   styleUrl: './events.scss'
 })

@@ -31,14 +31,19 @@ export class App implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     const sections = Array.from(document.querySelectorAll('section'));
-    sections.forEach((section, index) => {
-      section.setAttribute('data-visible', index === 0 ? 'true' : 'false');
-    });
+    const reduced =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!('IntersectionObserver' in window)) {
+    if (reduced || !('IntersectionObserver' in window)) {
       sections.forEach((section) => section.setAttribute('data-visible', 'true'));
       return;
     }
+
+    sections.forEach((section, index) => {
+      section.setAttribute('data-visible', index === 0 ? 'true' : 'false');
+    });
 
     this.observer = new IntersectionObserver(
       (entries) => {
@@ -55,7 +60,11 @@ export class App implements AfterViewInit, OnDestroy {
       }
     );
 
-    sections.forEach((section) => this.observer?.observe(section));
+    sections.forEach((section, index) => {
+      if (index > 0) {
+        this.observer?.observe(section);
+      }
+    });
   }
 
   ngOnDestroy(): void {

@@ -9,7 +9,7 @@
 
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   gap: 1.25rem;
 }
 
@@ -189,11 +189,23 @@
 @media (max-width: 860px) {
   .cert-modal {
     grid-template-columns: 1fr;
+    gap: 1.35rem;
   }
 
   .preview,
   .preview iframe {
-    min-height: 320px;
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cert-card {
+    min-height: 190px;
+    padding: 1.35rem;
+  }
+
+  .cert-info h2 {
+    font-size: 1.4rem;
   }
 }
 

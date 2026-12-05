@@ -11,6 +11,8 @@
       <button
         *ngFor="let ev of events; let i = index"
         class="event-card glass-card"
+        appReveal
+        [revealDelay]="i * 65"
         (click)="open(ev)"
         type="button">
         <div class="card-top">

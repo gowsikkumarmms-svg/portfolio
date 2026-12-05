@@ -2,7 +2,7 @@
 
 .events-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
   gap: 1.35rem;
 }
 
@@ -253,6 +253,19 @@
 @media (max-width: 780px) {
   .modal-columns {
     grid-template-columns: 1fr;
+  }
+
+  .event-card {
+    padding: 1.4rem;
+  }
+
+  .event-modal h2 {
+    font-size: 1.55rem;
+  }
+
+  .modal-meta-grid {
+    flex-wrap: wrap;
+    gap: 1rem;
   }
 }
 

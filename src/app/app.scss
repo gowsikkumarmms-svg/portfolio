@@ -2,7 +2,7 @@
   display: block;
   min-height: 100vh;
   background: transparent;
-  color: #111827;
+  color: #5B4632;
 }
 
 main {
@@ -19,12 +19,22 @@ section {
   scroll-margin-top: 5.5rem;
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 section[data-visible='true'] {
   opacity: 1;
   transform: none;
+}
+
+@media (max-width: 768px) {
+  main {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  section {
+    scroll-margin-top: 4.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

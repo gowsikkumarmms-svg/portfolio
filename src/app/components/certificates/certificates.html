@@ -22,7 +22,9 @@
     <div class="cert-grid">
       <button
         class="cert-card glass-card"
-        *ngFor="let c of filtered"
+        *ngFor="let c of filtered; let i = index"
+        appReveal
+        [revealDelay]="(i % 6) * 55"
         (click)="open(c)"
         type="button">
         <div class="card-meta">

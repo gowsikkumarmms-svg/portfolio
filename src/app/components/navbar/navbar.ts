@@ -22,17 +22,37 @@ export class NavbarComponent {
     ['contact', 'CONTACT']
   ];
 
+  moreItems = [
+    ['experience', 'Experience'],
+    ['certificates', 'Certificates'],
+    ['events', 'Events']
+  ];
+
+  get isMoreActive(): boolean {
+    return this.active === 'experience' || this.active === 'certificates' || this.active === 'events';
+  }
+
+  get activeLabel(): string {
+    return this.items.find(([id]) => id === this.active)?.[1] || 'HOME';
+  }
+
   navigate(id: string): void {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     this.open = false;
     this.active = id;
   }
 
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.open = false;
+  }
+
   @HostListener('window:scroll')
   onScroll(): void {
+    const scrollPos = window.scrollY + 180;
     for (const [id] of this.items) {
       const el = document.getElementById(id);
-      if (el && window.scrollY >= el.offsetTop - 180) {
+      if (el && scrollPos >= el.offsetTop) {
         this.active = id;
       }
     }

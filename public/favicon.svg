@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="GK Monogram">
+  <rect width="64" height="64" rx="16" fill="#5B4632" />
+  <rect x="3.5" y="3.5" width="57" height="57" rx="13" fill="none" stroke="#F4D9A0" stroke-opacity="0.35" stroke-width="1.5" />
+  <text x="11" y="42" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="29" letter-spacing="-1.5" fill="#F4D9A0">G</text>
+  <text x="33" y="42" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="29" letter-spacing="-1.5" fill="#FFFFFF">K</text>
+  <circle cx="53" cy="15" r="4" fill="#C8792C" />
+</svg>

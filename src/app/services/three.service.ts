@@ -49,21 +49,21 @@ export class ThreeService {
 
       container.appendChild(this.renderer.domElement);
 
-      // Soft studio lighting tailored for the light theme
-      const ambientLight = new THREE.AmbientLight(0xffffff, 2.0);
+      // Soft warm studio lighting tailored for the Ivory/Mocha/Amber palette
+      const ambientLight = new THREE.AmbientLight(0xfff9ef, 2.0);
       this.scene.add(ambientLight);
 
       const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
       keyLight.position.set(5, 7, 8);
       this.scene.add(keyLight);
 
-      const indigoRimLight = new THREE.PointLight(0x4f46e5, 2.4, 24);
-      indigoRimLight.position.set(-4, -3, 5);
-      this.scene.add(indigoRimLight);
+      const amberRimLight = new THREE.PointLight(0xc8792c, 2.4, 24);
+      amberRimLight.position.set(-4, -3, 5);
+      this.scene.add(amberRimLight);
 
-      const softBlueLight = new THREE.PointLight(0x6366f1, 1.6, 20);
-      softBlueLight.position.set(4, 3, -3);
-      this.scene.add(softBlueLight);
+      const champagneLight = new THREE.PointLight(0xf4d9a0, 1.8, 20);
+      champagneLight.position.set(4, 3, -3);
+      this.scene.add(champagneLight);
 
       this.createNetworkPrism();
 
@@ -92,28 +92,28 @@ export class ThreeService {
   private createNetworkPrism(): void {
     this.techStructure = new THREE.Group();
 
-    // 1. Subtle frosted-glass geometric core prism
+    // 1. Subtle frosted warm-glass geometric core prism
     const prismGeom = new THREE.IcosahedronGeometry(1.12, 0);
     const prismMat = new THREE.MeshPhysicalMaterial({
-      color: 0xeef2ff,
-      emissive: 0x4f46e5,
+      color: 0xfdf6e7,
+      emissive: 0xc8792c,
       emissiveIntensity: 0.08,
-      roughness: 0.18,
+      roughness: 0.2,
       metalness: 0.05,
       transmission: 0.35,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.82,
       flatShading: true
     });
     this.innerPrism = new THREE.Mesh(prismGeom, prismMat);
     this.techStructure.add(this.innerPrism);
 
-    // Crisp Indigo edge wireframe over the frosted prism
+    // Crisp Mocha Brown edge wireframe over the frosted prism
     const prismEdges = new THREE.EdgesGeometry(prismGeom);
     const prismEdgeMat = new THREE.LineBasicMaterial({
-      color: 0x4f46e5,
+      color: 0x5b4632,
       transparent: true,
-      opacity: 0.55
+      opacity: 0.5
     });
     const prismWire = new THREE.LineSegments(prismEdges, prismEdgeMat);
     this.innerPrism.add(prismWire);
@@ -122,7 +122,7 @@ export class ThreeService {
     const netGeom = new THREE.IcosahedronGeometry(1.88, 1);
     const netEdges = new THREE.EdgesGeometry(netGeom);
     const netLineMat = new THREE.LineBasicMaterial({
-      color: 0x6366f1,
+      color: 0xc8792c,
       transparent: true,
       opacity: 0.28
     });
@@ -133,19 +133,26 @@ export class ThreeService {
     const posAttr = netGeom.getAttribute('position');
     const seen = new Set<string>();
     const nodeGeom = new THREE.SphereGeometry(0.052, 12, 12);
-    const primaryNodeMat = new THREE.MeshStandardMaterial({
-      color: 0x4f46e5,
-      emissive: 0x4338ca,
-      emissiveIntensity: 0.25,
+    const amberNodeMat = new THREE.MeshStandardMaterial({
+      color: 0xc8792c,
+      emissive: 0xa8611e,
+      emissiveIntensity: 0.22,
       roughness: 0.25,
       metalness: 0.35
     });
-    const accentNodeMat = new THREE.MeshStandardMaterial({
-      color: 0x818cf8,
-      emissive: 0x6366f1,
-      emissiveIntensity: 0.2,
-      roughness: 0.3,
+    const mochaNodeMat = new THREE.MeshStandardMaterial({
+      color: 0x5b4632,
+      emissive: 0x5b4632,
+      emissiveIntensity: 0.14,
+      roughness: 0.32,
       metalness: 0.25
+    });
+    const goldNodeMat = new THREE.MeshStandardMaterial({
+      color: 0xe6be72,
+      emissive: 0xc8792c,
+      emissiveIntensity: 0.12,
+      roughness: 0.28,
+      metalness: 0.3
     });
 
     let nodeIndex = 0;
@@ -157,7 +164,8 @@ export class ThreeService {
       if (seen.has(key)) continue;
       seen.add(key);
 
-      const node = new THREE.Mesh(nodeGeom, nodeIndex % 3 === 0 ? primaryNodeMat : accentNodeMat);
+      const mat = nodeIndex % 3 === 0 ? amberNodeMat : nodeIndex % 3 === 1 ? mochaNodeMat : goldNodeMat;
+      const node = new THREE.Mesh(nodeGeom, mat);
       node.position.set(x, y, z);
       this.techStructure.add(node);
       nodeIndex++;
@@ -165,8 +173,8 @@ export class ThreeService {
 
     // 3. Minimal architectural orbital hairlines
     const ringSpecs = [
-      { radius: 2.28, tube: 0.008, color: 0x4f46e5, opacity: 0.28, rotX: 1.05, rotY: 0.35, speed: 0.0025 },
-      { radius: 2.52, tube: 0.006, color: 0x94a3b8, opacity: 0.32, rotX: -0.75, rotY: 0.55, speed: -0.002 }
+      { radius: 2.28, tube: 0.008, color: 0xc8792c, opacity: 0.3, rotX: 1.05, rotY: 0.35, speed: 0.0025 },
+      { radius: 2.52, tube: 0.006, color: 0x5b4632, opacity: 0.24, rotX: -0.75, rotY: 0.55, speed: -0.002 }
     ];
 
     this.orbitalRings = [];

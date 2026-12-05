@@ -32,7 +32,7 @@
 
     .dot {
       transform: scale(1.2);
-      box-shadow: 0 0 0 6px $primary-bg, 0 0 0 9px rgba(79, 70, 229, 0.22);
+      box-shadow: 0 0 0 6px $primary-bg, 0 0 0 9px rgba(200, 121, 44, 0.24);
     }
   }
 
@@ -112,15 +112,15 @@
 
 @media (max-width: 768px) {
   .timeline {
-    padding-left: 1.75rem;
+    padding-left: 1.5rem;
   }
 
   .dot {
-    left: -2.18rem;
+    left: -1.93rem;
   }
 
   .experience-card {
-    padding: 1.4rem;
+    padding: 1.35rem;
   }
 
   .card-header {
