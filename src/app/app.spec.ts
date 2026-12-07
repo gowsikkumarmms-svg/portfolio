@@ -5,6 +5,7 @@ import { ProjectsComponent } from './components/projects/projects';
 import { CertificatesComponent } from './components/certificates/certificates';
 import { EventsComponent } from './components/events/events';
 import { NavbarComponent } from './components/navbar/navbar';
+import { LoaderComponent } from './components/loader/loader';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -147,5 +148,19 @@ describe('App', () => {
 
     expect(fixture.componentInstance.open).toBe(true);
     expect(fixture.nativeElement.querySelector('.links.open')).toBeTruthy();
+  });
+
+  it('should render stickman push-reveal loader and dismiss on skip', () => {
+    const fixture = TestBed.createComponent(LoaderComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelector('.loader-overlay')).toBeTruthy();
+    expect(el.querySelector('.stickman-svg')).toBeTruthy();
+    expect(el.querySelector('.push-curtain')).toBeTruthy();
+
+    (el.querySelector('.skip-btn') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(el.querySelector('.loader-overlay')).toBeFalsy();
   });
 });

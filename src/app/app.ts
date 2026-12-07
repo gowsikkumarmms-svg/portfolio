@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { LoaderComponent } from './components/loader/loader';
 import { NavbarComponent } from './components/navbar/navbar';
 import { HeroComponent } from './components/hero/hero';
 import { AboutComponent } from './components/about/about';
@@ -13,6 +14,7 @@ import { ContactComponent } from './components/contact/contact';
   selector: 'app-root',
   standalone: true,
   imports: [
+    LoaderComponent,
     NavbarComponent,
     HeroComponent,
     AboutComponent,

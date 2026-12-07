@@ -1,0 +1,64 @@
+@if (visible()) {
+  <div
+    class="loader-overlay"
+    [class.reduced]="reducedMotion()"
+    role="status"
+    aria-label="Loading portfolio">
+    <div class="push-curtain">
+      <!-- Stickman anchored to the left edge pushing the curtain left-to-right -->
+      <div class="stickman-rig" aria-hidden="true">
+        <div class="dust-trail">
+          <span></span><span></span><span></span>
+        </div>
+        <svg class="stickman-svg" viewBox="0 0 84 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ground shadow -->
+          <ellipse cx="42" cy="90" rx="22" ry="3.5" fill="#5B4632" fill-opacity="0.14" />
+
+          <!-- Back leg -->
+          <g class="leg leg-back">
+            <path d="M37 57 L27 73 L19 86" stroke="#7A6654" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M19 86 L25 87" stroke="#7A6654" stroke-width="4.2" stroke-linecap="round" />
+          </g>
+
+          <!-- Front leg -->
+          <g class="leg leg-front">
+            <path d="M37 57 L47 72 L40 86" stroke="#5B4632" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M40 86 L47 86" stroke="#5B4632" stroke-width="4.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Leaned torso + head + pushing arms -->
+          <g class="upper-body">
+            <!-- Torso -->
+            <path d="M37 57 L49 33" stroke="#5B4632" stroke-width="4.8" stroke-linecap="round" />
+
+            <!-- Head -->
+            <circle cx="53" cy="20" r="9.5" fill="#FAF7F2" stroke="#5B4632" stroke-width="4" />
+            <!-- Burnt Amber headband/accent -->
+            <path d="M44.5 17.5 Q53 14.5 61.5 17.5" stroke="#C8792C" stroke-width="3.2" stroke-linecap="round" />
+
+            <!-- Pushing arms braced onto the curtain edge -->
+            <path d="M47 36 L65 37 L79 34" stroke="#7A6654" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M48 39 L67 44 L80 42" stroke="#5B4632" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="80" cy="34" r="2.8" fill="#C8792C" />
+            <circle cx="80" cy="42" r="2.8" fill="#C8792C" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Curtain edge handle bar -->
+      <div class="curtain-edge"></div>
+
+      <!-- Curtain face content -->
+      <div class="curtain-content">
+        <div class="loader-badge">
+          <span class="loader-monogram">GP<span>.</span></span>
+        </div>
+        <p class="loader-title">GOWSIKKUMAR</p>
+        <p class="loader-sub">Database Engineering &amp; Full-Stack Portfolio</p>
+        <div class="loader-bar"><i></i></div>
+      </div>
+    </div>
+
+    <button type="button" class="skip-btn" (click)="skip()">Skip →</button>
+  </div>
+}
