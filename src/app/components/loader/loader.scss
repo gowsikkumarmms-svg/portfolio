@@ -20,7 +20,7 @@
   display: grid;
   place-items: center;
   will-change: transform;
-  animation: pushReveal 2.1s cubic-bezier(0.32, 0.04, 0.24, 1) forwards;
+  animation: pushReveal 3.6s cubic-bezier(0.28, 0.08, 0.22, 1) forwards;
 }
 
 .curtain-edge {
@@ -53,7 +53,7 @@
 
 .upper-body {
   transform-origin: 37px 57px;
-  animation: torsoPush 0.34s ease-in-out infinite alternate;
+  animation: torsoPush 0.48s ease-in-out infinite alternate;
 }
 
 .leg {
@@ -61,11 +61,11 @@
 }
 
 .leg-front {
-  animation: strideFront 0.34s ease-in-out infinite alternate;
+  animation: strideFront 0.48s ease-in-out infinite alternate;
 }
 
 .leg-back {
-  animation: strideBack 0.34s ease-in-out infinite alternate;
+  animation: strideBack 0.48s ease-in-out infinite alternate;
 }
 
 .dust-trail {
@@ -80,9 +80,9 @@
     height: 7px;
     border-radius: 50%;
     background: rgba(200, 121, 44, 0.32);
-    animation: dustPuff 0.55s ease-out infinite;
-    &:nth-child(2) { animation-delay: 0.18s; width: 5px; height: 5px; }
-    &:nth-child(3) { animation-delay: 0.34s; width: 4px; height: 4px; }
+    animation: dustPuff 0.75s ease-out infinite;
+    &:nth-child(2) { animation-delay: 0.24s; width: 5px; height: 5px; }
+    &:nth-child(3) { animation-delay: 0.48s; width: 4px; height: 4px; }
   }
 }
 
@@ -138,7 +138,7 @@
     width: 100%;
     background: linear-gradient(90deg, $champagne-gold, $primary-accent);
     transform-origin: left;
-    animation: barFill 0.5s $ease-editorial forwards;
+    animation: barFill 0.9s $ease-editorial forwards;
   }
 }
 
@@ -165,9 +165,9 @@
 
 @keyframes pushReveal {
   0% { transform: translate3d(0, 0, 0); }
-  14% { transform: translate3d(0, 0, 0); }
-  26% { transform: translate3d(clamp(76px, 16vw, 128px), 0, 0); }
-  34% { transform: translate3d(clamp(70px, 14vw, 118px), 0, 0); }
+  16% { transform: translate3d(0, 0, 0); }
+  30% { transform: translate3d(clamp(82px, 16vw, 130px), 0, 0); }
+  38% { transform: translate3d(clamp(92px, 18vw, 146px), 0, 0); }
   100% { transform: translate3d(calc(100vw + 110px), 0, 0); }
 }
 

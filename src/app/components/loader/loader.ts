@@ -25,7 +25,7 @@ export class LoaderComponent implements OnInit, OnDestroy {
 
     this.finishTimer = setTimeout(() => {
       this.visible.set(false);
-    }, 2150);
+    }, 3680);
   }
 
   skip(): void {
